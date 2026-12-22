@@ -59,6 +59,8 @@
 Docker 浮动标签的 digest 也可能包含破坏性变化；没有可靠功能检查的镜像应在项目中禁止自动合并。
 同批出现失败检查或需人工处理的更新时，接受整批等待，不再自动拆分成多个维护组。
 
+`default.json` 临时为 `npm` manager 配置了 `npmrc: "allow-remote=all\n"` 与 `npmrcMerge: true`，用于规避上游 `npm 12` 在 `--package-lock-only` 场景下的已知缺陷（[npm/cli#9800](https://github.com/npm/cli/issues/9800)：包含 `bundleDependencies` 的 registry tarball，如 Tailwind CSS v4 的 `@tailwindcss/oxide-wasm32-wasi`，会被误判为 `remote` 并报 `EALLOWREMOTE`）。该配置仅在 Renovate 生成锁文件（`--ignore-scripts`）时与仓库原有 `.npmrc` 合并生效，不会修改各仓库 `.npmrc`，本地安装、Docker 构建与 CI 仍保持 `npm 12` 默认的 `allow-remote=none`；待上游 `npm 12` 发布该问题修复后可移除。
+
 ## 合并安全与 CI
 
 - 接入自动合并前，目标仓库必须有真实的 PR 验证，并允许 squash 合并。
