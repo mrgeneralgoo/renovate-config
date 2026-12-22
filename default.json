@@ -23,6 +23,10 @@
   "automergeStrategy": "squash",
   "platformAutomerge": false,
   "rebaseWhen": "auto",
+  "npm": {
+    "npmrc": "allow-remote=all\n",
+    "npmrcMerge": true
+  },
   "packageRules": [
     {
       "matchUpdateTypes": [
