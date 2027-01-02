@@ -8,6 +8,6 @@
     "node": "^26.0.0"
   },
   "devDependencies": {
-    "renovate": "45.51.1"
+    "renovate": "45.53.0"
   }
 }
